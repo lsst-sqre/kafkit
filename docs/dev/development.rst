@@ -85,6 +85,25 @@ It updates the commit and the comment of each pin together.
 It takes a release once the release is seven days old.
 The :guilabel:`lint` job runs every hook, so it tests the update.
 
+To update the hooks by hand, run:
+
+.. code-block:: sh
+
+   prek autoupdate --freeze --cooldown-days 7 \
+       --exclude-tag '*-{alpha,beta,rc}*' \
+       --exclude-tag '*[0-9]{a,b,rc}[0-9]*' \
+       --exclude-tag '*.dev[0-9]*'
+
+This command moves each hook to its newest tag that is at least seven days old, and updates the commit and the comment together.
+Don't run ``prek autoupdate`` without ``--freeze``, because it replaces the commits with tags.
+The ``--exclude-tag`` patterns match pre-release tags such as ``v4.0.0-alpha.8``, ``10.0.0b4`` and ``1.0.dev1``.
+Without them, ``prek autoupdate`` takes a pre-release when it is the newest tag.
+After an update, run ``tox run -e lint``, because a new release of a hook can report new problems or reformat files.
+
+The :guilabel:`Dependency Update` workflow (:file:`.github/workflows/dependencies.yaml`) also updates the hooks, with neophile, and neophile writes tags in place of commits.
+That workflow is disabled in the repository's settings.
+Leave it disabled while the hooks are pinned to commits.
+
 .. _dev-run-tests:
 
 Running tests
