@@ -32,16 +32,19 @@ To develop Kafkit, create a virtual environment with your method of choice (like
 This init step does three things:
 
 1. Installs Kafkit in an editable mode with its "dev" extra that includes test and documentation dependencies.
-2. Installs pre-commit and tox.
-3. Installs the pre-commit hooks.
+2. Installs prek and tox.
+3. Installs the hooks in :file:`.pre-commit-config.yaml` as Git hooks, with prek (see :ref:`pre-commit-hooks`).
 
 .. _pre-commit-hooks:
 
-Pre-commit hooks
-================
+Linting and formatting hooks
+============================
 
-The pre-commit hooks, which are automatically installed by running the :command:`make init` command on :ref:`set up <dev-environment>`, ensure that files are valid and properly formatted.
-Some pre-commit hooks automatically reformat code:
+The hooks in :file:`.pre-commit-config.yaml` ensure that files are valid and properly formatted.
+prek runs them.
+prek is a replacement for pre-commit that reads the same configuration file.
+The :command:`make init` command installs prek, and installs the hooks as Git hooks on :ref:`set up <dev-environment>`, so they run on each commit.
+Some hooks automatically reformat code:
 
 ``ruff``
     Automatically fixes common issues in code and sorts imports.
@@ -54,6 +57,14 @@ Some pre-commit hooks automatically reformat code:
 
 When these hooks fail, your Git commit will be aborted.
 To proceed, stage the new modifications and proceed with your Git commit.
+
+To run every hook on all files, as the :guilabel:`lint` job in GitHub Actions does, run the ``lint`` tox environment:
+
+.. code-block:: sh
+
+   tox run -e lint
+
+The environment installs prek and runs ``prek run --all-files``.
 
 .. _dev-run-tests:
 
