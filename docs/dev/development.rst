@@ -71,7 +71,17 @@ The environment installs prek and runs ``prek run --all-files``.
 Updating the hooks
 ------------------
 
-Dependabot opens a pull request each month that moves the hooks in :file:`.pre-commit-config.yaml` to their newest releases (the ``pre-commit`` updates in :file:`.github/dependabot.yml`).
+Each hook repository in :file:`.pre-commit-config.yaml` is pinned to a commit, and a comment names the tag of that commit:
+
+.. code-block:: yaml
+
+   rev: f71fa2c1f9cf5cb705f73dffe4b21f7c61470ba9  # frozen: v4.4.0
+
+The pin protects against a tag that is moved in the hook repository.
+A pinned hook still installs its tool from PyPI, so the pin covers the hook repository only.
+
+Dependabot opens a pull request each month that moves the hooks to their newest releases (the ``pre-commit`` updates in :file:`.github/dependabot.yml`).
+It updates the commit and the comment of each pin together.
 It takes a release once the release is seven days old.
 The :guilabel:`lint` job runs every hook, so it tests the update.
 

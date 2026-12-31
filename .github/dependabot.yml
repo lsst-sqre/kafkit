@@ -11,7 +11,8 @@ updates:
       interval: "weekly"
 
   # The "pre-commit" ecosystem updates the hooks in .pre-commit-config.yaml,
-  # which prek runs. It updates the "rev" of each hook repository.
+  # which prek runs. It updates the "rev" of each hook repository: the commit
+  # and the tag in its "frozen" comment.
   - package-ecosystem: "pre-commit"
     directory: "/"
     schedule:
