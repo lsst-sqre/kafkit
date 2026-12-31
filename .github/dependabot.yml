@@ -1,11 +1,31 @@
+# Every version update waits seven days after a release (the cooldown).
+# Security updates do not wait.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+
+  # The "pre-commit" ecosystem updates the hooks in .pre-commit-config.yaml,
+  # which prek runs. It updates the "rev" of each hook repository: the commit
+  # and the tag in its "frozen" comment.
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      pre-commit:
+        patterns:
+          - "*"

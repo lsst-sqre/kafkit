@@ -28,14 +28,14 @@ from .errors import (
 )
 
 __all__ = [
-    "make_headers",
-    "decipher_response",
-    "decode_body",
-    "RegistryApi",
+    "CompatibilityType",
     "MockRegistryApi",
+    "RegistryApi",
     "SchemaCache",
     "SubjectCache",
-    "CompatibilityType",
+    "decipher_response",
+    "decode_body",
+    "make_headers",
 ]
 
 
@@ -173,9 +173,9 @@ class RegistryApi(metaclass=abc.ABCMeta):
         else:
             charset = "utf-8"
             body = json.dumps(data).encode(charset)
-            request_headers[
-                "content-type"
-            ] = f"application/json; charset={charset}"
+            request_headers["content-type"] = (
+                f"application/json; charset={charset}"
+            )
             request_headers["content-length"] = str(len(body))
 
         response = await self._request(
@@ -644,7 +644,7 @@ class MockRegistryApi(RegistryApi):
     ) -> None:
         super().__init__(url=url)
         self.response_code = status_code
-        self.response_headers = headers if headers else self._default_headers
+        self.response_headers = headers or self._default_headers
         self.response_body = body
 
     async def _request(
@@ -694,12 +694,10 @@ class SchemaCache:
         self._schema_to_id[serialized_schema] = schema_id
 
     @overload
-    def __getitem__(self, key: int) -> dict[str, Any]:
-        ...
+    def __getitem__(self, key: int) -> dict[str, Any]: ...
 
     @overload
-    def __getitem__(self, key: Mapping[str, Any]) -> int:
-        ...
+    def __getitem__(self, key: Mapping[str, Any]) -> int: ...
 
     def __getitem__(
         self, key: Mapping[str, Any] | int

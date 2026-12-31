@@ -44,8 +44,7 @@ class SquarebotMessage(AvroBaseModel):
 
     channel: str = Field(
         description=(
-            "ID of the channel where the message was sent "
-            "(e.g., C0LAN2Q65)."
+            "ID of the channel where the message was sent (e.g., C0LAN2Q65)."
         )
     )
 

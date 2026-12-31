@@ -15,10 +15,10 @@ if TYPE_CHECKING:
     from kafkit.registry.sansio import RegistryApi
 
 __all__ = [
-    "Serializer",
-    "PolySerializer",
     "Deserializer",
     "MessageInfo",
+    "PolySerializer",
+    "Serializer",
 ]
 
 
@@ -49,22 +49,20 @@ class Serializer:
     For demonstration purposes, assume the schema is already cached:
 
     >>> schema = {
-    ...    'type': 'record',
-    ...    'name': 'schema1',
-    ...    'namespace': 'test-schemas',
-    ...    'fields': [
-    ...        {'name': 'a', 'type': 'int'},
-    ...        {'name': 'b', 'type': 'string'}
-    ...    ]
+    ...     "type": "record",
+    ...     "name": "schema1",
+    ...     "namespace": "test-schemas",
+    ...     "fields": [
+    ...         {"name": "a", "type": "int"},
+    ...         {"name": "b", "type": "string"},
+    ...     ],
     ... }
     >>> client.schemas.insert(schema, 1)
-    >>> serializer = await Serializer.register(
-    ...     registry=client,
-    ...     schema=schema)
+    >>> serializer = await Serializer.register(registry=client, schema=schema)
 
     Serialize messages:
 
-    >>> data = serializer({'a': 42, 'b': 'Hello world!'})
+    >>> data = serializer({"a": 42, "b": "Hello world!"})
 
     This serializer works well as ``key_serializer`` or ``value_serializer``
     parameters to the `aiokafka.AIOKafkaProducer`. See
@@ -249,7 +247,8 @@ class MessageInfo:
         `Deserializer.deserialize` returned a dict. Attribute-based access is
         recommended, e.g. ``message_info.id``, to enable type checking.
         """
-        if key == "id":
+        # Keep the chain: a dictionary would read all three attributes.
+        if key == "id":  # noqa: SIM116
             return self.id
         elif key == "message":
             return self.message
