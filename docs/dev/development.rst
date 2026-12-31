@@ -46,11 +46,11 @@ prek is a replacement for pre-commit that reads the same configuration file.
 The :command:`make init` command installs prek, and installs the hooks as Git hooks on :ref:`set up <dev-environment>`, so they run on each commit.
 Some hooks automatically reformat code:
 
-``ruff``
-    Automatically fixes common issues in code and sorts imports.
+``ruff-check``
+    Lints Python code with ruff, automatically fixes common issues, and sorts imports.
 
-``black``
-    Automatically formats Python code.
+``ruff-format``
+    Automatically formats Python code, including the code examples in docstrings.
 
 ``blacken-docs``
     Automatically formats Python code in reStructuredText documentation and docstrings.
@@ -58,13 +58,25 @@ Some hooks automatically reformat code:
 When these hooks fail, your Git commit will be aborted.
 To proceed, stage the new modifications and proceed with your Git commit.
 
-To run every hook on all files, as the :guilabel:`lint` job in GitHub Actions does, run the ``lint`` tox environment:
+ruff is the only linter and formatter for Python code.
+Its configuration is in two files:
+
+- :file:`ruff-shared.toml` is the shared configuration for SQuaRE's PyPI packages.
+  It is an unmodified copy of the file in the ``square_pypi_package`` template of the ``lsst/templates`` repository on GitHub.
+  Don't edit it.
+  To update it, replace it with the current file from the template.
+
+- The ``[tool.ruff]`` tables in :file:`pyproject.toml` extend that file with the settings that are specific to Kafkit.
+  Add a rule to ignore for some files to ``[tool.ruff.lint.extend-per-file-ignores]``.
+
+To lint and format all files, as the :guilabel:`lint` job in GitHub Actions does, run the ``lint`` tox environment:
 
 .. code-block:: sh
 
    tox run -e lint
 
-The environment installs prek and runs ``prek run --all-files``.
+The environment installs prek and runs ``prek run --all-files``, which runs every hook.
+The ruff hooks change the files that they can fix or reformat and report the rest.
 
 .. _dev-update-hooks:
 
@@ -75,7 +87,7 @@ Each hook repository in :file:`.pre-commit-config.yaml` is pinned to a commit, a
 
 .. code-block:: yaml
 
-   rev: f71fa2c1f9cf5cb705f73dffe4b21f7c61470ba9  # frozen: v4.4.0
+   rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
 
 The pin protects against a tag that is moved in the hook repository.
 A pinned hook still installs its tool from PyPI, so the pin covers the hook repository only.
@@ -165,7 +177,7 @@ Style guide
 Code
 ----
 
-- The code style follows :pep:`8`, though in practice lean on Black and ruff to format the code for you.
+- The code style follows :pep:`8`, though in practice lean on ruff to lint and format the code for you (see :ref:`pre-commit-hooks`).
 
 - Use :pep:`484` type annotations.
   The ``tox -e typing`` test environment, which runs mypy_, ensures that the project's types are consistent.
