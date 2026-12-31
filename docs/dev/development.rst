@@ -101,10 +101,6 @@ The ``--exclude-tag`` patterns match pre-release tags such as ``v4.0.0-alpha.8``
 Without them, ``prek autoupdate`` takes a pre-release when it is the newest tag.
 After an update, run ``tox run -e lint``, because a new release of a hook can report new problems or reformat files.
 
-The :guilabel:`Dependency Update` workflow (:file:`.github/workflows/dependencies.yaml`) also updates the hooks, with neophile, and neophile writes tags in place of commits.
-That workflow is disabled in the repository's settings.
-Leave it disabled while the hooks are pinned to commits.
-
 .. _dev-run-tests:
 
 Running tests
