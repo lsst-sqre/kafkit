@@ -96,7 +96,7 @@ class RecordNameSchemaManager:
             schema = json.loads(schema_path.read_text())
 
             if self._suffix:
-                schema["name"] = f'{schema["name"]}{self._suffix}'
+                schema["name"] = f"{schema['name']}{self._suffix}"
 
             fqn = get_avro_fqn(schema)
             self.schemas[fqn] = schema

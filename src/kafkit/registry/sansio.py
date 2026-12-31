@@ -173,9 +173,9 @@ class RegistryApi(metaclass=abc.ABCMeta):
         else:
             charset = "utf-8"
             body = json.dumps(data).encode(charset)
-            request_headers[
-                "content-type"
-            ] = f"application/json; charset={charset}"
+            request_headers["content-type"] = (
+                f"application/json; charset={charset}"
+            )
             request_headers["content-length"] = str(len(body))
 
         response = await self._request(
@@ -694,12 +694,10 @@ class SchemaCache:
         self._schema_to_id[serialized_schema] = schema_id
 
     @overload
-    def __getitem__(self, key: int) -> dict[str, Any]:
-        ...
+    def __getitem__(self, key: int) -> dict[str, Any]: ...
 
     @overload
-    def __getitem__(self, key: Mapping[str, Any]) -> int:
-        ...
+    def __getitem__(self, key: Mapping[str, Any]) -> int: ...
 
     def __getitem__(
         self, key: Mapping[str, Any] | int

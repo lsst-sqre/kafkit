@@ -434,5 +434,7 @@ def test_subject_cache() -> None:
     # Test caching 'latest'
     with pytest.raises(TypeError):
         cache.insert(
-            "mysubject", "latest", schema_id=42  # type: ignore[arg-type]
+            "mysubject",
+            "latest",
+            schema_id=42,  # type: ignore[arg-type]
         )
