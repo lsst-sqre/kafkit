@@ -82,8 +82,9 @@ A pinned hook still installs its tool from PyPI, so the pin covers the hook repo
 
 Dependabot opens a pull request each month that moves the hooks to their newest releases (the ``pre-commit`` updates in :file:`.github/dependabot.yml`).
 It updates the commit and the comment of each pin together.
-It takes a release once the release is seven days old.
 The :guilabel:`lint` job runs every hook, so it tests the update.
+Like every Dependabot version update in :file:`.github/dependabot.yml`, it takes a release once the release is seven days old.
+Dependabot security updates don't wait.
 
 To update the hooks by hand, run:
 
