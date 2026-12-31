@@ -12,9 +12,11 @@ from kafkit.httputils import format_url
             "http://confluent-kafka-cp-schema-registry:8081",
             "/subjects{/subject}/versions",
             {"subject": "helloworld"},
-            "http://confluent-kafka-cp-schema-registry:8081/"
-            "subjects/helloworld/"
-            "versions",
+            (
+                "http://confluent-kafka-cp-schema-registry:8081/"
+                "subjects/helloworld/"
+                "versions"
+            ),
         ),
         # Add domain to url
         (
@@ -28,9 +30,11 @@ from kafkit.httputils import format_url
             "http://confluent-kafka-cp-schema-registry:8081",
             "/subjects{/subject}/versions",
             {"subject": "helloworld", "extra": "notused"},
-            "http://confluent-kafka-cp-schema-registry:8081/"
-            "subjects/helloworld/"
-            "versions",
+            (
+                "http://confluent-kafka-cp-schema-registry:8081/"
+                "subjects/helloworld/"
+                "versions"
+            ),
         ),
     ],
 )

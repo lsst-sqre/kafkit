@@ -247,7 +247,8 @@ class MessageInfo:
         `Deserializer.deserialize` returned a dict. Attribute-based access is
         recommended, e.g. ``message_info.id``, to enable type checking.
         """
-        if key == "id":
+        # Keep the chain: a dictionary would read all three attributes.
+        if key == "id":  # noqa: SIM116
             return self.id
         elif key == "message":
             return self.message
