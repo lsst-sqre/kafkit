@@ -32,16 +32,19 @@ To develop Kafkit, create a virtual environment with your method of choice (like
 This init step does three things:
 
 1. Installs Kafkit in an editable mode with its "dev" extra that includes test and documentation dependencies.
-2. Installs pre-commit and tox.
-3. Installs the pre-commit hooks.
+2. Installs prek and tox.
+3. Installs the hooks in :file:`.pre-commit-config.yaml` as Git hooks, with prek (see :ref:`pre-commit-hooks`).
 
 .. _pre-commit-hooks:
 
-Pre-commit hooks
-================
+Linting and formatting hooks
+============================
 
-The pre-commit hooks, which are automatically installed by running the :command:`make init` command on :ref:`set up <dev-environment>`, ensure that files are valid and properly formatted.
-Some pre-commit hooks automatically reformat code:
+The hooks in :file:`.pre-commit-config.yaml` ensure that files are valid and properly formatted.
+prek runs them.
+prek is a replacement for pre-commit that reads the same configuration file.
+The :command:`make init` command installs prek, and installs the hooks as Git hooks on :ref:`set up <dev-environment>`, so they run on each commit.
+Some hooks automatically reformat code:
 
 ``ruff``
     Automatically fixes common issues in code and sorts imports.
@@ -54,6 +57,49 @@ Some pre-commit hooks automatically reformat code:
 
 When these hooks fail, your Git commit will be aborted.
 To proceed, stage the new modifications and proceed with your Git commit.
+
+To run every hook on all files, as the :guilabel:`lint` job in GitHub Actions does, run the ``lint`` tox environment:
+
+.. code-block:: sh
+
+   tox run -e lint
+
+The environment installs prek and runs ``prek run --all-files``.
+
+.. _dev-update-hooks:
+
+Updating the hooks
+------------------
+
+Each hook repository in :file:`.pre-commit-config.yaml` is pinned to a commit, and a comment names the tag of that commit:
+
+.. code-block:: yaml
+
+   rev: f71fa2c1f9cf5cb705f73dffe4b21f7c61470ba9  # frozen: v4.4.0
+
+The pin protects against a tag that is moved in the hook repository.
+A pinned hook still installs its tool from PyPI, so the pin covers the hook repository only.
+
+Dependabot opens a pull request each month that moves the hooks to their newest releases (the ``pre-commit`` updates in :file:`.github/dependabot.yml`).
+It updates the commit and the comment of each pin together.
+The :guilabel:`lint` job runs every hook, so it tests the update.
+Like every Dependabot version update in :file:`.github/dependabot.yml`, it takes a release once the release is seven days old.
+Dependabot security updates don't wait.
+
+To update the hooks by hand, run:
+
+.. code-block:: sh
+
+   prek autoupdate --freeze --cooldown-days 7 \
+       --exclude-tag '*-{alpha,beta,rc}*' \
+       --exclude-tag '*[0-9]{a,b,rc}[0-9]*' \
+       --exclude-tag '*.dev[0-9]*'
+
+This command moves each hook to its newest tag that is at least seven days old, and updates the commit and the comment together.
+Don't run ``prek autoupdate`` without ``--freeze``, because it replaces the commits with tags.
+The ``--exclude-tag`` patterns match pre-release tags such as ``v4.0.0-alpha.8``, ``10.0.0b4`` and ``1.0.dev1``.
+Without them, ``prek autoupdate`` takes a pre-release when it is the newest tag.
+After an update, run ``tox run -e lint``, because a new release of a hook can report new problems or reformat files.
 
 .. _dev-run-tests:
 

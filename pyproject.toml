@@ -35,7 +35,8 @@ dev = [
     "coverage[toml]",
     "pytest",
     "pytest-asyncio",
-    "pre-commit",
+    # prek runs the hooks in .pre-commit-config.yaml.
+    "prek>=0.6",
     "mypy",
     # Documentation
     "sphinx",
