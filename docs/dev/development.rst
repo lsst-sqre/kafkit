@@ -66,6 +66,15 @@ To run every hook on all files, as the :guilabel:`lint` job in GitHub Actions do
 
 The environment installs prek and runs ``prek run --all-files``.
 
+.. _dev-update-hooks:
+
+Updating the hooks
+------------------
+
+Dependabot opens a pull request each month that moves the hooks in :file:`.pre-commit-config.yaml` to their newest releases (the ``pre-commit`` updates in :file:`.github/dependabot.yml`).
+It takes a release once the release is seven days old.
+The :guilabel:`lint` job runs every hook, so it tests the update.
+
 .. _dev-run-tests:
 
 Running tests
